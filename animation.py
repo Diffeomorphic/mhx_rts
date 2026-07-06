@@ -14,7 +14,7 @@ class HasAction:
     @classmethod
     def poll(cls, context):
         rig = context.object
-        return (rig.animation_data and rig.animation_data.action)
+        return (rig and rig.animation_data and rig.animation_data.action)
 
 #-------------------------------------------------------------
 #   Frame range
