@@ -28,6 +28,7 @@ class Updater:
         try:
             scn.frame_set(frame)
         except TypeError:
+            print("Int frame: %.3f => %d" % (frame, int(frame)))
             frame = int(frame)
             scn.frame_set(frame)
         self.frame = frame
@@ -165,7 +166,7 @@ class Snapper(Updater, Basic):
             if self.prop:
                 self.rig[self.prop] = value
                 if self.auto:
-                    self.rig.keyframe_insert(propRef(self.prop), frame=scn.frame_current)
+                    self.rig.keyframe_insert(propRef(self.prop), frame=scn.frame_current_final)
         elif self.prop:
             self.rig[self.prop] = self.oldvalue
         self.updatePose()
@@ -186,10 +187,11 @@ class Snapper(Updater, Basic):
             else:
                 self.state[L_RLEGIK] = ik
             if self.auto:
-                self.rig.keyframe_insert(propRef("MhaArmIk_L"), frame=scn.frame_current)
-                self.rig.keyframe_insert(propRef("MhaArmIk_R"), frame=scn.frame_current)
-                self.rig.keyframe_insert(propRef("MhaLegIk_L"), frame=scn.frame_current)
-                self.rig.keyframe_insert(propRef("MhaLegIk_R"), frame=scn.frame_current)
+                frame = scn.frame_current_final
+                self.rig.keyframe_insert(propRef("MhaArmIk_L"), frame=frame)
+                self.rig.keyframe_insert(propRef("MhaArmIk_R"), frame=frame)
+                self.rig.keyframe_insert(propRef("MhaLegIk_L"), frame=frame)
+                self.rig.keyframe_insert(propRef("MhaLegIk_R"), frame=frame)
         else:
             self.rig["MhaArmIk_L"] = self.oldvalues[0]
             self.rig["MhaArmIk_R"] = self.oldvalues[1]
@@ -885,7 +887,7 @@ class FootClearer:
         rig = context.object
         scn = context.scene
         auto = scn.tool_settings.use_keyframe_insert_auto
-        frame = scn.frame_current
+        frame = scn.frame_current_final
         unit = Matrix()
         for pb in rig.pose.bones:
             if (pb.name.startswith(self.clearBones) and
@@ -965,7 +967,7 @@ class ToggleFkIk(Updater):
         rig[prop] = value
         if (scn.tool_settings.use_keyframe_insert_auto or
             isKeyed(rig, None, prop)):
-            rig.keyframe_insert(propRef(prop), frame=scn.frame_current)
+            rig.keyframe_insert(propRef(prop), frame=scn.frame_current_final)
         if scn.MhxUseSwitch:
             if fklayer != iklayer:
                 setRigLayer(rig, fklayer, fk)
@@ -1032,7 +1034,7 @@ class SetFkIk(Updater):
         scn = context.scene
         rig[prop] = self.ik
         if scn.tool_settings.use_keyframe_insert_auto:
-            rig.keyframe_insert(propRef(prop))
+            rig.keyframe_insert(propRef(prop), frame=scn.frame_current_final)
         if scn.MhxUseSwitch:
             setRigLayer(rig, fklayer, (1-self.ik))
             if prop2 and rig.get(prop2):

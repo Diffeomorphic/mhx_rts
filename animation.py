@@ -68,11 +68,11 @@ class FrameRange(HidePropsOperator, Updater, HasAction):
                 times = [kp.co[0] for kp in fcu.keyframe_points]
                 if times:
                     tmin = min(int(min(times)), tmin)
-                    tmax = max(int(max(times)), tmax)
+                    tmax = max(int(max(times)+1e-4), tmax)
             self.startFrame = tmin
             self.endFrame = tmax
         else:
-            self.startFrame = self.endFrame = context.scene.frame_current
+            self.startFrame = self.endFrame = context.scene.frame_current_final
         return HidePropsOperator.invoke(self, context, event)
 
 
@@ -248,7 +248,7 @@ class MHX_OT_EnforceLimits(LimitEnforcer, HideOperator, Basic):
     def initSettings(self, context):
         scn = context.scene
         self.auto = scn.tool_settings.use_keyframe_insert_auto
-        self.frame = scn.frame_current
+        self.frame = scn.frame_current_final
 
     def getActiveFrames(self):
         return None
@@ -288,7 +288,7 @@ class MHX_OT_ClearIkTwistBones(HideOperator, Basic):
     def initSettings(self, context):
         scn = context.scene
         self.auto = scn.tool_settings.use_keyframe_insert_auto
-        self.frame = scn.frame_current
+        self.frame = scn.frame_current_final
 
 
     def setValue(self, pb, channel, idx, x):
@@ -941,7 +941,7 @@ class MHX_OT_ShiftBoneFCurves(FrameRange, Basic):
         startProgress("Shift animation")
         self.auto = True
         scn = context.scene
-        frames = [scn.frame_current] + self.getActiveFrames()
+        frames = [scn.frame_current_final] + self.getActiveFrames()
         nFrames = len(frames)
         basemats, useLoc = self.getBaseMatrices(fcurves, frames, False)
 

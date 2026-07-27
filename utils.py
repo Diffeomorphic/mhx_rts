@@ -313,7 +313,7 @@ class HideOperator(MhxOperator):
         except RuntimeError:
             pass
         scn = context.scene
-        self.frame = scn.frame_current
+        self.frame = scn.frame_current_final
         if bpy.app.version < (4,0,0):
             self.state = list(self.rig.data.layers)
             self.rig.data.layers = 32*[True]
