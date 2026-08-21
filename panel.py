@@ -152,8 +152,8 @@ class MHX_PT_Properties(MhxPanel):
 
         self.layout.label(text = "Hands And Fingers")
         row = self.layout.row()
-        drawRigProp(row, rig, "MhaForearmFollow_L", text="Forearm Follows Hand Left")
-        drawRigProp(row, rig, "MhaForearmFollow_R", text="Forearm Follows Hand Right")
+        drawRigProp(row, rig, "MhaForearmFollow_L", text="FK Forearm Follows Hand Left")
+        drawRigProp(row, rig, "MhaForearmFollow_R", text="FK Forearm Follows Hand Right")
         row = self.layout.row()
         drawRigProp(row, rig, "MhaFingerControl_L", text="FK/IK Fingers Left")
         drawRigProp(row, rig, "MhaFingerControl_R", text="FK/IK Fingers Right")
