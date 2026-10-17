@@ -25,12 +25,10 @@ class Updater:
         deps.update()
 
     def setFrame(self, scn, frame):
-        try:
-            scn.frame_set(frame)
-        except TypeError:
-            print("Int frame: %.3f => %d" % (frame, int(frame)))
-            frame = int(frame)
-            scn.frame_set(frame)
+        subframe = frame - int(floor(frame+1e-4))
+        if subframe < 1e-4:
+            subframe = 0
+        scn.frame_set(int(frame), subframe=subframe)
         self.frame = frame
         self.updateScene()
 

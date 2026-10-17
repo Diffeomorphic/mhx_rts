@@ -17,8 +17,8 @@
 bl_info = {
     "name": "MHX Runtime System",
     "author": "Thomas Larsson",
-    "version": (5,2,0),
-    "blender": (5,2,0),
+    "version": (5,3,0),
+    "blender": (5,3,0),
     "location": "UI > MHX",
     "description": "Runtime system for MHX rig (DAZ Importer)",
     "warning": "",
