@@ -5,6 +5,7 @@
 import bpy
 from bpy.props import *
 from mathutils import *
+from math import floor
 from .utils import *
 from .layers import *
 
